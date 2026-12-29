@@ -44,6 +44,22 @@ flowchart LR
 
 The workflow is built with LangGraph. The rules for severity and verdicts are in the [rubric](./rubric.md).
 
+## Agents and their helpers
+
+The model does not choose or call tools. Each agent has a fixed prompt, and the code runs these helpers before and after each model call, in a set order.
+
+| Part | Helpers it uses | Calls the model? |
+|---|---|---|
+| Loader | GitHub API (through `httpx`), a diff reader and a file reader | No |
+| Bug agent | Line numbering, a fixed answer format and a check that the quoted code exists on a changed line | Yes |
+| Security agent | The same as the bug agent, plus a hardcoded secret rule built on Python's `ast` parser | Yes |
+| Test coverage agent | `ast` to find changed functions and tests, and a search for function names in the tests | Yes |
+| Verifier | `ast` to extract the code around each finding | Yes |
+| Orchestrator | LangGraph to run the agents, then the verifier, then the combining step | No |
+| Report | Merging and ranking, verdict rules, secret hiding and an HTML converter | No |
+
+LangChain (`ChatOllama`) connects to the model. No outside analysis tools such as Bandit, Pylint or coverage.py are used.
+
 ## Setup
 
 1. Install [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com/download).
