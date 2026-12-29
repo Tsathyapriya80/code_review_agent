@@ -16,6 +16,7 @@ Built for Project 3E, Code Review Agent.
 | Tested on 3 real code samples | Prioritized reports for [python-dotenv #686](./reports/python-dotenv-pr-686.md), [itsdangerous #378](./reports/itsdangerous-pr-378.md) and [loguru #1586](./reports/loguru-pr-1586.md) |
 | Prioritized findings report | [Findings report](./reports/findings_report.md), also as [PDF](./reports/findings_report.pdf) |
 | Review rubric | [rubric.md](./rubric.md) |
+| Architecture, agents and tools | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) |
 | Project documentation | [Documentation PDF](./submission/Code_Review_Agent_Documentation.pdf) |
 
 ## How it works
@@ -58,7 +59,7 @@ The model does not choose or call tools. Each agent has a fixed prompt, and the 
 | Orchestrator | LangGraph to run the agents, then the verifier, then the combining step | No |
 | Report | Merging and ranking, verdict rules, secret hiding and an HTML converter | No |
 
-LangChain (`ChatOllama`) connects to the model. No outside analysis tools such as Bandit, Pylint or coverage.py are used.
+LangChain (`ChatOllama`) connects to the model. No outside analysis tools such as Bandit, Pylint or coverage.py are used. See [the architecture](./docs/ARCHITECTURE.md) for details.
 
 ## Setup
 
@@ -129,5 +130,6 @@ Because the verifier also rejects real problems, its rejections are shown in the
 | `samples/` | Code with planted problems and its [answer key](./samples/answer_key.md) |
 | `reports/` | Generated reports and the findings report |
 | `tests/` | Tests, run with `uv run pytest` |
+| `docs/` | [Architecture](./docs/ARCHITECTURE.md) |
 | `submission/` | Demo video and documentation PDF |
 | [PLAN.md](./PLAN.md) | Steps, decisions and progress |
