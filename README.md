@@ -1,0 +1,101 @@
+# Code Review Agent
+
+A multi-agent system that reviews Python code from a GitHub pull request or a local folder and writes a prioritized report with severity ratings. It runs on a local model, so no API key is needed.
+
+Built for Project 3E, Code Review Agent.
+
+> **This is a prototype, not a merge gate.** It finds simple, well-known problems reliably on small samples, but most of its findings on real pull requests were wrong. Check every finding. See the [findings report](./reports/findings_report.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    S[PR URL or folder] --> L[Loader]
+    L --> B[Bug agent]
+    L --> Sec[Security agent]
+    L --> C[Test coverage agent]
+    B --> V[Verifier]
+    Sec --> V
+    C --> V
+    V --> O[Combine and rank]
+    O --> R[Report]
+```
+
+| Part | What it does |
+|---|---|
+| Loader | Reads Python files and changed lines, and for pull requests fetches related tests |
+| Bug agent | Finds bugs and anti-patterns |
+| Security agent | Finds vulnerabilities, with an added rule-based check for hardcoded secrets |
+| Test coverage agent | Finds changed functions with missing tests and suggests what to test |
+| Verifier | Tries to disprove each bug and security claim, and marks doubtful ones as disputed |
+| Combine and rank | Merges findings on the same line, sorts them and gives a verdict |
+
+The workflow is built with LangGraph. The rules for severity and verdicts are in the [rubric](./rubric.md).
+
+## Setup
+
+1. Install [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com/download).
+2. Download the model (about 4.7 GB):
+   ```
+   ollama pull qwen2.5-coder:7b
+   ```
+3. In the project folder, install Python and the dependencies:
+   ```
+   uv sync
+   ```
+
+## Usage
+
+```
+uv run python -m reviewer https://github.com/pallets/itsdangerous/pull/378
+uv run python -m reviewer samples
+```
+
+The report is saved in `reports/`. A review takes a few minutes on a laptop without a dedicated GPU.
+
+| Option | Effect |
+|---|---|
+| `-o PATH` | Save the report to a different file. Without it, an earlier report for the same source is overwritten. |
+| `--no-verify` | Skip the verifier |
+
+To see each agent's raw output, run `uv run python -m reviewer.agents <source> --agent bug` (or `security`, `test_coverage`).
+
+Optional settings go in a `.env` file:
+
+| Setting | Purpose |
+|---|---|
+| `OLLAMA_MODEL` | Use a different model |
+| `GITHUB_TOKEN` | Raise GitHub's limit on requests per hour |
+
+The code under review is read, never run. It is sent to your Ollama server, and GitHub is contacted only to download pull request files.
+
+## Results
+
+Measured with `qwen2.5-coder:7b`. Details and method are in the [findings report](./reports/findings_report.md).
+
+| Test | Result |
+|---|---|
+| 12 planted bugs and vulnerabilities, without the verifier | All found in each of 3 runs |
+| 3 real pull requests, 12 findings, without the verifier | None fully correct, 2 partly useful, 10 wrong |
+| Verifier: wrong bug or security claims on those pull requests | Reduced from 7 to 3 |
+| Verifier: planted problems it wrongly rejected | 2 of 12 |
+
+Because the verifier also rejects real problems, its rejections are shown in the report as disputed and are never deleted.
+
+## Limitations
+
+- Python only.
+- Code files over 20,000 characters are not reviewed. The report lists them.
+- Test coverage is estimated by reading tests, not by running them. Tests that reach a function indirectly are missed.
+- Suggested tests can expect the wrong result.
+- Only secrets found by the rule-based check are hidden in reports. Read a report before sharing it.
+
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `reviewer/` | Loader, agents, LangGraph workflow and report writer |
+| `samples/` | Code with planted problems and its [answer key](./samples/answer_key.md) |
+| `reports/` | Generated reports and the findings report |
+| `tests/` | Tests, run with `uv run pytest` |
+| [PLAN.md](./PLAN.md) | Steps, decisions and progress |
