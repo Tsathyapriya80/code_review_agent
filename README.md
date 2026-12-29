@@ -6,6 +6,8 @@ Built for Project 3E, Code Review Agent.
 
 > **This is a prototype, not a merge gate.** It finds simple, well-known problems reliably on small samples, but most of its findings on real pull requests were wrong. Check every finding. See the [findings report](./reports/findings_report.md).
 
+**Deliverables:** [demo video](./submission/code-review-demo.webm) · [documentation (PDF)](./submission/Code_Review_Agent_Documentation.pdf) · [findings report](./reports/findings_report.md)
+
 ## How it works
 
 ```mermaid

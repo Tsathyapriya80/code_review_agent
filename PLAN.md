@@ -153,5 +153,5 @@ $env:UV_PROJECT_ENVIRONMENT = "$env:LOCALAPPDATA\code-review-agent\venv"
 - [x] Multi-agent review system
 - [x] Tested on 3 real code samples
 - [x] Prioritized findings report
-- [x] Demo recording (kept outside this repository)
+- [x] [Demo recording](./submission/code-review-demo.webm)
 - [x] [GitHub link](https://github.com/Tsathyapriya80/code_review_agent)
