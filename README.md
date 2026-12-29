@@ -51,12 +51,15 @@ uv run python -m reviewer https://github.com/pallets/itsdangerous/pull/378
 uv run python -m reviewer samples
 ```
 
-The report is saved in `reports/`. A review takes a few minutes on a laptop without a dedicated GPU.
+The report is saved in `reports/` as an HTML page, with a Markdown copy beside it. Open the HTML file in a browser, and press Ctrl+P there to save it as a PDF. A review takes a few minutes on a laptop without a dedicated GPU.
 
 | Option | Effect |
 |---|---|
-| `-o PATH` | Save the report to a different file. Without it, an earlier report for the same source is overwritten. |
+| `--open` | Open the HTML report in the browser when the review finishes |
+| `-o PATH` | Save the report under a different name. Without it, an earlier report for the same source is overwritten. |
 | `--no-verify` | Skip the verifier |
+
+To create HTML pages from reports you already have, run `uv run python -m reviewer.html_report reports/findings_report.md`.
 
 To see each agent's raw output, run `uv run python -m reviewer.agents <source> --agent bug` (or `security`, `test_coverage`).
 

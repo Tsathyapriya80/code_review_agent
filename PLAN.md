@@ -69,6 +69,7 @@ The virtual environment is in `%LOCALAPPDATA%\code-review-agent\venv`, to keep i
 | [reviewer/agents/verifier.py](./reviewer/agents/verifier.py) | Second pass that tries to disprove findings (`--no-verify` turns it off) |
 | [reviewer/orchestrator.py](./reviewer/orchestrator.py) | LangGraph workflow that runs the agents, verifies and combines findings |
 | [reviewer/report.py](./reviewer/report.py) | Merges, ranks, hides detected secrets and writes the report |
+| [reviewer/html_report.py](./reviewer/html_report.py) | Turns reports into HTML pages that can be printed to PDF |
 | [reviewer/\_\_main\_\_.py](./reviewer/__main__.py) | Command for a full review |
 | [reports](./reports) | Generated review reports |
 | [samples/planted_bugs](./samples/planted_bugs) | Two samples with known problems, listed in the [answer key](./samples/answer_key.md) |

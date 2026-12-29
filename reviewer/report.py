@@ -1,5 +1,6 @@
 """Merge and rank findings, then write the report. The rules are in rubric.md."""
 
+import re
 from collections import Counter
 from datetime import date
 
@@ -56,8 +57,15 @@ def verdict_line(confirmed: list[Group], disputed: list[Group]) -> str:
     return f"{current} (would be {possible} if the disputed findings are right)"
 
 
+def _escape(text: str) -> str:
+    """Stop code such as __init__ or **kwargs from being read as formatting outside backticks."""
+    parts = text.split("`")
+    parts[::2] = [re.sub(r"\*|__", lambda m: "".join("\\" + c for c in m[0]), part) for part in parts[::2]]
+    return "`".join(parts)
+
+
 def _one_line(text: str) -> str:
-    return " ".join(text.split())
+    return _escape(" ".join(text.split()))
 
 
 def _agents(group: Group) -> str:
@@ -177,5 +185,7 @@ def render_report(
     report = "\n".join(out) + "\n"
     secrets = {value for f in loaded.files for value in secret_values(f.content)}
     for secret in sorted(secrets, key=len, reverse=True):
-        report = report.replace(secret, "****")
+        # The same secret may appear escaped for Markdown.
+        for form in (_escape(secret), secret):
+            report = report.replace(form, "****")
     return report

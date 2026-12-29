@@ -6,3 +6,8 @@ __pycache__/
 .pytest_cache/
 # Course material, kept out of the public repository.
 project.md
+# Generated pages. GitHub shows HTML only as source code.
+reports/**/*.html
+# Personal trial runs.
+reports/demo.md
+reports/my-*.md
