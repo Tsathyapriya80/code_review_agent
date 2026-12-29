@@ -38,7 +38,7 @@ One step at a time. Each step is explained and approved before it is built, then
 | 7 | Orchestrator (LangGraph) and report | Done |
 | 8 | Test on the samples and write the findings report | Done, judgments to be confirmed |
 | 9 | Web UI (optional) | Not started |
-| 10 | README, GitHub repository and demo recording | README done; GitHub and demo to do |
+| 10 | README, GitHub repository and demo recording | Done |
 
 ## Decisions
 
@@ -153,5 +153,5 @@ $env:UV_PROJECT_ENVIRONMENT = "$env:LOCALAPPDATA\code-review-agent\venv"
 - [x] Multi-agent review system
 - [x] Tested on 3 real code samples
 - [x] Prioritized findings report
-- [ ] Demo recording
-- [ ] GitHub link
+- [x] Demo recording (kept outside this repository)
+- [x] [GitHub link](https://github.com/Tsathyapriya80/code_review_agent)
