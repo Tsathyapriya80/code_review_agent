@@ -6,7 +6,17 @@ Built for Project 3E, Code Review Agent.
 
 > **This is a prototype, not a merge gate.** It finds simple, well-known problems reliably on small samples, but most of its findings on real pull requests were wrong. Check every finding. See the [findings report](./reports/findings_report.md).
 
-**Deliverables:** [demo video](./submission/code-review-demo.webm) · [documentation (PDF)](./submission/Code_Review_Agent_Documentation.pdf) · [findings report](./reports/findings_report.md)
+## Submission
+
+| Required | Where to find it |
+|---|---|
+| Demo recording | [code-review-demo.webm](./submission/code-review-demo.webm): 56 seconds, captions, no voice. Choose **View raw** to download it. |
+| GitHub link | https://github.com/Tsathyapriya80/code_review_agent |
+| Multi-agent review system | [reviewer/](./reviewer), described below |
+| Tested on 3 real code samples | Prioritized reports for [python-dotenv #686](./reports/python-dotenv-pr-686.md), [itsdangerous #378](./reports/itsdangerous-pr-378.md) and [loguru #1586](./reports/loguru-pr-1586.md) |
+| Prioritized findings report | [Findings report](./reports/findings_report.md), also as [PDF](./reports/findings_report.pdf) |
+| Review rubric | [rubric.md](./rubric.md) |
+| Project documentation | [Documentation PDF](./submission/Code_Review_Agent_Documentation.pdf) |
 
 ## How it works
 
@@ -103,4 +113,5 @@ Because the verifier also rejects real problems, its rejections are shown in the
 | `samples/` | Code with planted problems and its [answer key](./samples/answer_key.md) |
 | `reports/` | Generated reports and the findings report |
 | `tests/` | Tests, run with `uv run pytest` |
+| `submission/` | Demo video and documentation PDF |
 | [PLAN.md](./PLAN.md) | Steps, decisions and progress |

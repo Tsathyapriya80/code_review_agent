@@ -17,7 +17,7 @@ A multi-agent system that reviews Python code and produces one prioritized repor
 
 ```
 PR URL or folder -> Loader -> Bug agent      \
-                           -> Security agent  -> Orchestrator -> Report
+                           -> Security agent  -> Verifier -> Orchestrator -> Report
                            -> Coverage agent /
 ```
 
@@ -133,8 +133,8 @@ $env:UV_PROJECT_ENVIRONMENT = "$env:LOCALAPPDATA\code-review-agent\venv"
 
 ## Open items
 
-- **Speed:** bug and security agents together took about 2.5 minutes on two small files. Larger PRs will take longer.
-- **Severity:** the model's ratings do not always match the rubric. Revisit in step 7.
+- **Speed:** a full review of the planted samples takes 4 to 8 minutes on this laptop.
+- **Severity:** the model's ratings do not always match the rubric. This is not fixed.
 - **Hardcoded secrets:** the rule-based check only matches names such as `password`, `token` or `api_key`.
 - **Verification:** also rejects some real problems (2 planted bugs in one run), so those findings are shown as disputed, not removed.
 - **Report noise:** every non-Python file is listed as not reviewed, over 40 on one PR.
